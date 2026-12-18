@@ -6,7 +6,7 @@ int main()
     //Seta, Com direção e Magnutude: VETOOOOOOOOOOOOOOOOOOR
 
     /*
-    
+        vetor e um conjunto de variaveis, cada "caixinha" e uma variavel
         Uma matriz que guarda todas as informações em uma linha
 
         Vetor Comum (X x 1)
@@ -15,7 +15,7 @@ int main()
         -----
         | 0 |
         -----
-
+        
         Vetor Matrix (X x X)
         ---------
         | 0 | 0 |
@@ -42,6 +42,7 @@ int main()
 
     */
 
+    // esse for serve pra guardar os valores no vetor
     for(int i = 0; i < 3; i++)
     {
 
@@ -49,7 +50,7 @@ int main()
 
     }
 
-    /*
+    /*esse serviria pra printar
 
         for(int i = 0; i < 3; i++)
         {
@@ -60,16 +61,16 @@ int main()
 
     */
 
-
+    //200 pq dai o vetor fica preenchido com os 100 valores, se fosse 100 o vetor teria 50 valores e seria melhor printar com while
     for(int i = 0; i < 200; i++)
     {
-
+        //verifica se e par
         if(i % 2 != 0)
         {
 
             numeros[i / 2] = i;
 
-            /*
+            /* se nao fosse i/2 ficaria assim
             
                 numeros:
 
@@ -121,7 +122,7 @@ int main()
 
     }
 
-    /*
+    /* para printar
 
         for(int i = 0; i < 100; i++)
         {
@@ -156,13 +157,13 @@ int main()
         -------------------------------
 
     */
-
+    // i e a linha
     for(int i = 0; i < 5; i++)
     {
-
+        // o e coluna
         for(int o = 0; o < 5; o++)
         {
-
+            //isso significa: na posicao 0.0 o valor q a ocupara sera 0+0
             dobro_numeros[i][o] = i + o;
 
             if(i == 1)
