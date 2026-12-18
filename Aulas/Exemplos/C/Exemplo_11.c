@@ -31,7 +31,9 @@ int main()
     int numeros[100];
     float numeros_quebrados[100];
     int dobro_numeros[5][5];
+    int matrix_3_por_3[3][3];
     int multiplicacao = 1;
+    int diagonal_principal = 0, diagonal_secundaria = 0;
 
     /*
 
@@ -59,7 +61,6 @@ int main()
         }
 
     */
-
 
     for(int i = 0; i < 200; i++)
     {
@@ -212,17 +213,99 @@ int main()
 
     }
 
-    printf("\n");
+    /*
 
-    for(int i = 0; i < 5; i++)
-    {
+        printf("\n");
 
-        printf("--------------------------\n");
-
-        for(int o = 0; o < 5; o++)
+        for(int i = 0; i < 5; i++)
         {
 
-            printf("| %2d ", dobro_numeros[i][o]);
+            printf("--------------------------\n");
+
+            for(int o = 0; o < 5; o++)
+            {
+
+                printf("| %2d ", dobro_numeros[i][o]);
+
+            }
+
+            printf("|\n");
+
+        }
+
+        printf("--------------------------\n\n");
+
+        return 0;
+
+    */
+    
+    /*
+   
+        1) Uma matriz 2 por 2 que eu posso escolher todos os valores
+        2) Uma matriz 2 por 2 onde eu coloco valores e ela retorna eles * 7
+        3) uma matriz 2 por 2 onde eu escrevo os valores e cada bloco tem a condição de (X é o valor colocado por mim):
+
+        3.1) 0.0 x + 2
+        3.2) 0.1 (x ^ 2) + 5
+        3.3) 1.0 (x - 4) + (x / 2)
+        3.4) 1.1 5 * x * 10 - 245
+
+        4) Uma matriz 2 por 2 onde eu quero que inverta os valores (0,1 -> 1,0 | 0,0 -> 0,1)
+
+        5) Uma matriz 2 por 2 onde eu quero que inverta os valores (0,1 -> 1,0 * 10 | 0,0 - 456 -> 0,1 ^ 2)
+
+        6) Uma matriz 3 por 3 e sua determinante
+
+        7) Uma matriz 3 por 3 com todos os valores divididos por 3 e sua determinante ao quadrado
+
+
+        -------------
+        | 0.0 | 0.1 |
+        -------------
+        | 1.0 | 1.1 |
+        -------------
+
+        -------------------
+        | 0.0 | 0.1 | 0.2 |
+        -------------------
+        | 1.0 | 1.1 | 1.2 |
+        -------------------
+        | 2.0 | 2.1 | 2.2 |
+        -------------------
+
+    */
+
+    for(int i = 0; i < 3; i++)
+    {
+
+        for(int o = 0; o < 3; o++)
+        {
+
+            matrix_3_por_3[i][o] = i + o;
+
+        }
+
+    }
+
+    diagonal_principal += 
+                        (matrix_3_por_3[0][0] * matrix_3_por_3[1][1] * matrix_3_por_3[2][2]) + 
+                        (matrix_3_por_3[0][1] * matrix_3_por_3[1][2] * matrix_3_por_3[2][0]) +
+                        (matrix_3_por_3[1][0] * matrix_3_por_3[2][1] * matrix_3_por_3[0][2]);
+
+    diagonal_secundaria += 
+                        (matrix_3_por_3[0][2] * matrix_3_por_3[1][1] * matrix_3_por_3[2][0]) + 
+                        (matrix_3_por_3[0][1] * matrix_3_por_3[1][0] * matrix_3_por_3[2][2]) +
+                        (matrix_3_por_3[0][0] * matrix_3_por_3[2][1] * matrix_3_por_3[1][2]);
+
+    for(int i = 0; i < 3; i++)
+    {
+
+        printf("----------------\n");
+
+        for(int o = 0; o < 3; o++)
+        {
+
+            printf("| %2d ", matrix_3_por_3[i][o]);
 
         }
 
@@ -230,8 +313,13 @@ int main()
 
     }
 
-    printf("--------------------------\n\n");
+    printf("----------------\n\n");
+
+
+    printf("\nPrincipal:  %d\n", diagonal_principal);
+    printf("\nSecundaria: %d\n", diagonal_secundaria);
+    printf("\nFinal:      %d\n", diagonal_principal - diagonal_secundaria);
 
     return 0;
-    
+
 }

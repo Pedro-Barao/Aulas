@@ -1,6 +1,15 @@
 // vetor 3 posicoes pra receber int
 #include <stdio.h>
-//ERRADO
+
+// retorna 1 se n for primo, 0 se não for
+int eh_primo(int n){
+    if(n < 2) return 0;
+    for(int d = 2; d * d <= n; d++){
+        if(n % d == 0) return 0;
+    }
+    return 1;
+}
+
 int main(){
 
     int numero_primo [3];
@@ -24,17 +33,7 @@ int main(){
             scanf("%d",&numero_primo[i]);
             
 
-        }while(
-            
-            numero_primo[i] % 2 != 0
-            ||
-            numero_primo[i] % 3 != 0
-            ||
-            numero_primo[i] % 5 != 0
-            ||
-            numero_primo[i] % 7 != 0
-
-        );
+        }while(!eh_primo(numero_primo[i])); // repete até digitar um primo
         printf("\ndeu certo\n");
 
     }
@@ -46,4 +45,5 @@ int main(){
     }
         
     return 0;
+    
 }
