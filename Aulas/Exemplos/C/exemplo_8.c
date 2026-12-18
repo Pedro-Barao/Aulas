@@ -10,8 +10,6 @@ int main(){
 
         //digitar infinitamente se for entre 0 e 10 se nao, digitar erro
         
-    
-    
     }while(numero>=0 && numero<=10);
 
     printf("deu erro");
