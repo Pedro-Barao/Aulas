@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-
+//uma matriz 2x2 q retorna os valores * 7
 int main(){
 
 

@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-
+//uma matriz 2x2 onde cada bloco tem uma condicao(contas especificas)
 int main(){
 
 

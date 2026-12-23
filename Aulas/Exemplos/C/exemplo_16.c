@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-
+// uma matriz 2x2 onde os valores sao invertidos(1,0=0,1 e 0,0=1,1)
 int main(){
 
  int variavel;
