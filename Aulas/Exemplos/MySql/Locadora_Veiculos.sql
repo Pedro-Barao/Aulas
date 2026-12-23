@@ -48,6 +48,8 @@ CREATE TABLE Carro (
     Carro_Placa         VARCHAR(8)  NOT NULL,
     Carro_Marca_Modelo  INT         NOT NULL,
     Carro_Cor           VARCHAR(15) NOT NULL,
+    Carro_Preco         DOUBLE(9, 2)         NOT NULL,
+    Carro_Estoque       INT,
     
     CONSTRAINT   PrimaryKey_Carro        PRIMARY KEY (Carro_Id),
     
@@ -55,6 +57,26 @@ CREATE TABLE Carro (
     
     CONSTRAINT   Unique_Carro            UNIQUE      (Carro_Placa)
     
+);
+
+CREATE TABLE Venda (
+
+     Venda_Id           INT,
+     Preco_Total        DOUBLE     NOT NULL,
+     Data_Venda         DATE       NOT NULL,
+     
+
+    constraint PrimaryKey_Venda       primary key(Venda_Id),
+);
+
+CREATE TABLE Produto_Venda (
+
+Produto_venda_Id       INT    PRIMARY KEY,
+
+
+
+
+
 );
 -- para inserir coisas na tabela escolhida, o values funciona respectivamente
 insert into marca (Marca_Id, Marca_Nome)
@@ -79,13 +101,33 @@ values (1, 1, 1),
        (4, 4, 4),
        (5, 5, 5);
        
-insert into carro(Carro_Id, Carro_Placa, Carro_Marca_Modelo, Carro_Cor)
-values (1, 'abc-1234', 1, 'verde'),
-       (2, 'abc-2345', 2, 'vermelha'),
-       (3, 'abc-3456', 3, 'cinza'),
-       (4, 'abc-4567', 4, 'azul bebê'),
-       (5, 'abc-5678', 5, 'preto');
+insert into carro(Carro_Id, Carro_Placa, Carro_Marca_Modelo, Carro_Cor, Carro_Preco, Carro_Estoque)
+values (1, 'abc-1234', 1, 'verde', 129328.99, 200),
+       (2, 'abc-2345', 2, 'vermelha', 374763.99, 340),
+       (3, 'abc-3456', 3, 'cinza', 2683543.99, 100),
+       (4, 'abc-4567', 4, 'azul bebê', 2736438.99, 520),
+       (5, 'abc-5678', 5, 'preto', 928737.99, 1000);
 
-      -- select seleciona, oq vai selecionar, de onde/ * significa tudo
-      select * from carro;
+      -- select seleciona itens, oq vai selecionar, de onde/ * significa tudo
+	select * from carro
+      
+	  -- select * from carro where Carro_Cor = 'verde'; ----> pra selecionar coisas mais especificas
+	  -- o = significa igual, LIKE significa parecido(pode se usar % nas aspas simples pra incluir tudo q tiver antes ou depois ou no meio do %)
+      -- select * from carro where Carro_cor LIKE '%v%';
+      -- BETWEEN ... AND ... afunila a selecao para oq foi delimitado entre
+      -- GROUP BY agrupa/sobrepoem os itens da tabela
+      -- COUNT() conta tudo q tiver no parenteses ,ou seja, conta quantas vezes se repete os elementos do parenteses
+      -- HAVING sempre vem acompanhado do GROUP BY(o contrario n e obrigatorio) ele filtra os itens agrupados
+      
+      
+      
+      -- AS significa como, deixa o nome bonitinho( Carro_Cor AS Cor)
+      -- SUM() soma
+      -- AVG() faz a media instantanea( SELECT AVG(Carro_id) from carro
+      -- MAX() se for pra numeros pega o maior, se for pra palavras ele pega o mais distante no alfabeto(MIN e o contrario)
+      -- CONCAT() significa concatenar/juntar varios elementos em uma linha(exemplo: select CONCAT(Carro_id, Carro_placa)
+      -- UPPER() coloca tudo em capslock, LOWER deixa tudo minusculo
+      -- SUBSTRING() estrutura: substring(coluna, inicio, quantos q vao ter)
+      
+      
       
