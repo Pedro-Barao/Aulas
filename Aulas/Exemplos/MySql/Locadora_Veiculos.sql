@@ -48,7 +48,7 @@ CREATE TABLE Carro (
     Carro_Placa         VARCHAR(8)  NOT NULL,
     Carro_Marca_Modelo  INT         NOT NULL,
     Carro_Cor           VARCHAR(15) NOT NULL,
-    Carro_Preco         DOUBLE(9, 2)         NOT NULL,
+    Carro_Preco         DECIMAL(9, 2)         NOT NULL,
     Carro_Estoque       INT,
     
     CONSTRAINT   PrimaryKey_Carro        PRIMARY KEY (Carro_Id),
@@ -62,22 +62,29 @@ CREATE TABLE Carro (
 CREATE TABLE Venda (
 
      Venda_Id           INT,
-     Preco_Total        DOUBLE     NOT NULL,
+     Preco_Total        DECIMAL(9, 2)     NOT NULL,
      Data_Venda         DATE       NOT NULL,
      
 
-    constraint PrimaryKey_Venda       primary key(Venda_Id),
+    constraint PrimaryKey_Venda       primary key(Venda_Id)
 );
 
 CREATE TABLE Produto_Venda (
 
-Produto_venda_Id       INT    PRIMARY KEY,
+	Produto_Venda_Id       INT    PRIMARY KEY,
+    Produto_Venda_Qntd     INT    NOT NULL,
+    Produto_Venda_PrecoBase DECIMAL(9, 2),
+    Produto_Venda_Qntd_Estoque_Consumido    INT,
+    Venda_IdFK            INT,
+    Carro_IdFK            INT,
+    
 
+constraint ForeignKey_Venda_Id  FOREIGN KEY ( Venda_IdFK) REFERENCES Venda(Venda_Id),
 
-
-
+constraint ForeignKey_Carro_Id  FOREIGN KEY ( Carro_IdFK) REFERENCES Carro(Carro_Id)
 
 );
+
 -- para inserir coisas na tabela escolhida, o values funciona respectivamente
 insert into marca (Marca_Id, Marca_Nome)
 values(1, 'Fiat'),
